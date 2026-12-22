@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regulação que compila: traduzindo normas da ANEEL para provas matemáticas em Lean 4 · Contraprova</title>
+<meta name="description" content="Planilhas e scripts testam cenários individuais, mas não impedem que um caso de fronteira escape de uma resolução. Ao traduzir regras públicas da ANEEL para Lean 4 em aritmética inteira exata, o próprio compilador prova propriedades universais para todo cenário possível.">
+<link rel="canonical" href="https://luisfellipe.com/textos/regulacao-que-compila-lean4/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Contraprova · Dr. Luis Fellipe Reis">
+<meta property="og:title" content="Regulação que compila: traduzindo normas da ANEEL para provas matemáticas em Lean 4 · Contraprova">
+<meta property="og:description" content="Planilhas e scripts testam cenários individuais, mas não impedem que um caso de fronteira escape de uma resolução. Ao traduzir regras públicas da ANEEL para Lean 4 em aritmética inteira exata, o próprio compilador prova propriedades universais para todo cenário possível.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://luisfellipe.com/textos/regulacao-que-compila-lean4/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Regulação que compila: traduzindo normas da ANEEL para provas matemáticas em Lean 4", "description": "Planilhas e scripts testam cenários individuais, mas não impedem que um caso de fronteira escape de uma resolução. Ao traduzir regras públicas da ANEEL para Lean 4 em aritmética inteira exata, o próprio compilador prova propriedades universais para todo cenário possível.", "datePublished": "2026-12-22", "inLanguage": "pt-BR", "author": {"@type": "Person", "name": "Dr. Luis Fellipe Reis", "jobTitle": "Advogado (OAB/MT 33.344/O)", "url": "https://luisfellipe.com/sobre/"}, "mainEntityOfPage": "https://luisfellipe.com/textos/regulacao-que-compila-lean4/", "keywords": "regulação, energia, software"}</script>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="topo">
+  <a class="topo__nome" href="/"><b>CONTRA</b><span>PROVA</span></a>
+  <nav class="topo__nav"><a href="/">textos</a> <a href="/advocacia/">advocacia</a> <a href="/ferramentas/">ferramentas</a> <a href="/sobre/">sobre</a></nav>
+</header>
+<main>
+<article class="texto" data-tipo="ensaio">
+  <p class="texto__meta"><span class="rio__tipo">ensaio</span> · <time datetime="2026-12-22">22 dez 2026</time></p>
+  <h1 class="texto__titulo">Regulação que compila: traduzindo normas da ANEEL para provas matemáticas em Lean 4</h1>
+  <p>No setor elétrico brasileiro, o caminho entre o Diário Oficial e o sistema de faturamento ou de atendimento ao consumidor costuma passar por uma sucessão de traduções manuais: uma resolução normativa vira nota técnica interna, que vira planilha de referência, que vira código imperativo em algum motor corporativo. Cada etapa é testada com casos representativos. Quase nunca é <strong>provada</strong> para todos os casos possíveis.</p>
+<p>A diferença parece sutil até aparecer um caso de fronteira: um percentual exatamente igual a <code>10,00%</code>, um prazo na transição de <code>90</code> para <code>91</code> dias, um erro de arredondamento de ponto flutuante em uma média ponderada, ou uma exceção prevista em outro inciso que invalida a regra geral. Testes unitários verificam <em>amostras</em>. Uma linguagem com tipos dependentes e assistente de provas como o <strong>Lean 4</strong> permite verificar <em>o domínio inteiro</em> — de forma mecânica, pelo próprio compilador, antes de o código ir para produção.</p>
+<h2>Por que uma regra regulatória se comporta como um teorema</h2>
+<p>Quando uma resolução afirma que &ldquo;o valor de <code>Q_ISFP</code> situa-se entre <code>-1,00%</code> e <code>+2,00%</code>&rdquo; ou que &ldquo;nunca se podem exigir três orçamentos no ressarcimento de danos elétricos&rdquo;, ela está enunciando uma <strong>invariante universal</strong> (<code>∀ x</code>). Em uma linguagem tradicional, você escreve testes para alguns valores de <code>x</code> e torce para que nenhuma combinação não testada rompa a regra.</p>
+<p>No Lean 4, a correspondência de <em>Curry-Howard</em> trata proposições lógicas como tipos e provas como programas verificados por um núcleo (<em>kernel</em>) pequeno e auditável. Se uma regra é modelada como função total sobre tipos indutivos — onde esquecer um inciso ou faixa impede a compilação — e o teorema associado compila sem <code>sorry</code> nem axiomas customizados, a garantia deixa de ser estatística e passa a ser dedutiva. Além disso, as provas são apagadas na compilação nativa para código C: <strong>verificação formal tem custo zero em tempo de execução</strong>.</p>
+<p>Essa linha de trabalho dialoga diretamente com a tradição de <em>Law-as-Code</em>. Em <em>A Logic for Statutes</em> (Florida Tax Review, 2017), Sarah Lawsky fundamentou por que normas estatutárias seguem lógica não-monotônica de regras, exceções e prioridades (<em>default logic</em>). Sobre essa base, Denis Merigoux, Nicolas Chataing e Jonathan Protzenko criaram o <strong>Catala</strong> (<em>ICFP 2021</em>), acoplando texto legal e programação literada com compilação para C, Python, OCaml e Java — chegando a revelar um erro real no cálculo de benefícios familiares franceses. O <strong>Lean 4</strong> (de Moura e Ullrich, <em>CADE-28</em>, 2021) dá um passo adicional: além de compilar código nativo rápido via C, permite provar propriedades globais (<code>∀ x</code>) no próprio verificador de tipos e emitir saídas no espírito de <em>Proof-Carrying Code</em> (Necula, <em>POPL 1997</em>) — um cálculo acompanhado de certificado verificável ligado ao <em>hash</em> da norma. Para facilitar a manutenção sob emendas, a arquitetura busca o mapeamento um-para-um entre artigo e definição (<em>isomorphism</em>, Bench-Capon e Coenen, <em>AI &amp; Law</em>, 1992).</p>
+<h2>Primeiro piloto: prazos e limites do ressarcimento (<code>REN ANEEL nº 1.000/2021</code>)</h2>
+<p>Um experimento público sobre o rito administrativo de ressarcimento de danos elétricos — arts. 599, 602, 615, 616 e 617 (prazos de resposta de <code>15</code> e <code>30</code> dias) da REN ANEEL nº 1.000/2021 — mostra como o método funciona mesmo em um módulo curto, de <code>116</code> linhas de Lean 4 (<code>AneelPid/Basic.lean</code>, compilado em <code>Lean 4.36.0</code>).</p>
+<p>Tipos indutivos representam as categorias fechadas da norma (<code>GrupoTarifario</code>, <code>TipoDano</code>, <code>StatusConserto</code>, <code>TipoOficina</code>, <code>ExigenciaTransporte</code>). Sobre eles, funções puras determinam elegibilidade, prazo de resposta e teto de orçamentos exigíveis. Um exemplo direto é o teto do art. 616:</p>
+<pre><code class="language-lean">def maxOrcamentosExigiveis (p : PedidoRessarcimento) (oficina : TipoOficina) : Nat :=
+  match p.statusConserto, oficina with
+  | StatusConserto.JaConsertado, _ =&gt; 2
+  | StatusConserto.NaoConsertado, TipoOficina.Credenciada =&gt; 1
+  | StatusConserto.NaoConsertado, TipoOficina.NaoCredenciada =&gt; 2
+
+theorem nunca_tres_orcamentos (p : PedidoRessarcimento) (o : TipoOficina) :
+    maxOrcamentosExigiveis p o ≤ 2 := by
+  cases hs : p.statusConserto &lt;;&gt; cases o &lt;;&gt; simp [maxOrcamentosExigiveis, hs]
+</code></pre>
+<p>O módulo fecha seis teoremas sem <code>sorry</code>: <code>nunca_tres_orcamentos</code>, <code>vedacao_doc_complexa_ate_90_dias</code>, <code>prazo_simplificado_menor_ou_igual_longo</code>, <code>prazo_90_dias_sempre_15</code>, <code>grupoA_nunca_elegivel_pid</code> e <code>transporte_compulsorio_custeado_distribuidora</code>. Nenhuma bateria de exemplos consegue produzir um pedido do Grupo A elegível ao rito administrativo ou um pedido em até <code>90</code> dias com exigência de documentação complexa.</p>
+<h2>Segundo piloto: aritmética exata no Fator X de <code>2027</code> (<code>PRORET Submódulo 2.5 v5.0</code>)</h2>
+<p>Regras jurídicas discretas já ganham muito com tipos indutivos, mas a regulação tarifária acrescenta um segundo risco: <strong>ponto flutuante</strong>. Em aritmética binária IEEE 754, pesos decimais como <code>0,70</code> e <code>0,30</code> não possuem representação exata, o que dificulta comparações em fronteiras e impede provas algébricas simples.</p>
+<p>Na versão 5.0 do PRORET Submódulo 2.5 (Anexo I da REN ANEEL nº 1.148/2026, que entra em vigor em 1º de janeiro de 2027; até 31/12/2026 vigora a v4.1), o Fator X soma quatro componentes (<code>Pd + Q + S + T</code>), onde <code>Q = 0,70 × Q_DEC + 0,30 × Q_ISFP</code>, o multiplicador de conjuntos <code>C</code> trava <code>Q_C</code> em <code>[−2,00%, +2,00%]</code>, o multiplicador de reincidência <code>R</code> estende <code>Q_DEC</code> até <code>+3,50%</code> e a Tabela II.4 converte o <code>ISFP</code> em cinco degraus discretos entre <code>−1,00%</code> e <code>+2,00%</code>. No componente <code>S</code>, um <code>IASC</code> abaixo de <code>50</code> impõe penalidade fixa de <code>+2,50%</code>, ignorando critérios acessórios.</p>
+<p>Para manter o motor executável, auditável e livre de erro de arredondamento, a implementação em <code>FatorX2027/Basic.lean</code> (compilada em <code>Lean 4.37.1</code> sem <code>Mathlib</code>, em <code>13</code> <em>jobs</em> do <code>lake build</code>) abandona <code>Float</code> e opera em três escalas inteiras exatas:</p>
+<ul>
+<li><strong><code>bp</code> (<code>1/10.000 = 0,01%</code>):</strong> pontos-base para <code>Q_DEC</code>, <code>Q_ISFP</code>, <code>Pd</code>, <code>S</code> e <code>T</code> (ex.: <code>+2,00% = 200</code>, <code>−1,00% = −100</code>, <code>+3,50% = 350</code>).</li>
+<li><strong><code>meio_bp</code> (<code>1/20.000 = 0,005%</code>, onde <code>1 bp = 2 meio_bp</code>):</strong> escala usada na majoração de <code>50%</code> do item 22 (<code>3 * x</code> em <code>meio_bp</code> em vez de truncar <code>x + x / 2</code> em <code>bp</code>), eliminando desvios em valores ímpares como <code>67 bp</code> (<code>100,5 bp</code>, Faixa 4) e <code>667 bp</code> (<code>1.000,5 bp</code>, Faixa 2).</li>
+<li><strong><code>sub_bp</code> (<code>1/1.000.000 = 0,0001%</code>, onde <code>1 bp = 100 sub_bp</code>):</strong> escala de composição exata em que <code>Q = 0,70 · Q_DEC + 0,30 · Q_ISFP</code> vira <code>70 * qDecBp + 30 * qIsfpBp</code>, garantindo perda de arredondamento <strong>zero</strong> para todo <code>qDecBp</code> inteiro em pontos-base.</li>
+</ul>
+<p>O trecho abaixo mostra a composição exata e o teorema que prova, em <code>sub_bp</code>, o envelope teórico de <code>Q</code> (<code>−1,7000%</code> a <code>+3,0500%</code>) e que ambos os extremos são efetivamente atingidos:</p>
+<pre><code class="language-lean">def qCompostoSubBp (qDecBp qIsfpBp : Int) : Int :=
+  70 * qDecBp + 30 * qIsfpBp
+
+theorem q_composto_meio_bp_limites (qDecBrutoBp : Int) (m : Nat) :
+    -17000 ≤ qCompostoSaturadoMeioBpSubBp qDecBrutoBp m ∧
+    qCompostoSaturadoMeioBpSubBp qDecBrutoBp m ≤ 30500 := by
+  unfold qCompostoSaturadoMeioBpSubBp qCompostoSubBp
+  have hd := clampQDEC_limites qDecBrutoBp
+  have hi := qISFPMeioBp_limites m
+  omega
+
+theorem q_composto_atinge_extremos :
+    qCompostoSaturadoSubBp (-200) 0 = -17000 ∧
+    qCompostoSaturadoSubBp 350 2001 = 30500 := by
+  decide
+</code></pre>
+<p>No total, o módulo fecha <strong>dezoito teoremas</strong> com <code>0 sorry</code> e zero axiomas customizados (verificados via <code>#print axioms</code>: <code>q_composto_atinge_extremos</code> e <code>qISFP_exato_67_667_sem_envio</code> não dependem de nenhum axioma, e <code>iasc_critico_domina_acessorios</code> depende apenas de <code>propext</code>):</p>
+<ul>
+<li><strong>Tabela II.4 do <code>ISFP</code> (<code>meio_bp</code> e <code>bp</code>):</strong> <code>isfp_meio_bp_faixas_completas</code>, <code>isfp_faixas_completas</code>, <code>qISFPMeioBp_limites</code>, <code>qISFP_limites</code>, <code>qISFPMeioBp_monotonico</code> e <code>qISFP_monotonico</code>.</li>
+<li><strong>Parcela técnica e <code>Q</code> composto:</strong> <code>clampQC_limites</code> (<code>−200</code> a <code>+200</code> bps na etapa intermediária pré-<code>R</code>), <code>clampQDEC_limites</code> (<code>−200</code> a <code>+350</code> bps), <code>q_composto_meio_bp_limites</code>, <code>q_composto_limites</code> (<code>−17.000</code> a <code>+30.500</code> <code>sub_bp</code>) e <code>q_composto_atinge_extremos</code>.</li>
+<li><strong>Satisfação (<code>S</code>) e sinal econômico:</strong> as bandas por classe recaem sobre <code>S_IASC</code> isolado (<code>sIASC_limites_por_classe</code> e <code>sIASC_limites_globais</code>), enquanto <code>s_limites_com_acessorios</code> preserva a soma aditiva dos critérios acessórios para <code>IASC ≥ 50</code> e <code>iasc_critico_domina_acessorios</code> trava <code>S = +2,50%</code> quando <code>IASC &lt; 50</code>. Fecha o sinal econômico <code>fatorX_monotonico_em_isfp</code> (melhor desempenho comercial nunca piora o Fator X).</li>
+<li><strong>Governança de dados (item 22, sem truncamento):</strong> <code>exige_majoracao_50pct_sem_envio</code> (sobre <code>isfpEfetivoMeioBp</code>) e <code>qISFP_exato_67_667_sem_envio</code> (<code>67 bp → Faixa 4 / 0 bp</code>; <code>667 bp → Faixa 2 / +100 bp</code>).</li>
+</ul>
+<p>O executável nativo <code>fatorx2027</code> também emite um JSON estruturado determinístico com metadados do build, cinco cenários de verificação, SHA-256 do PDF oficial (<code>c56c92030a911a13d76086cd8e6e3b7e3d7d76403de48733b1ecbb1265b72e5a</code>) e contagem de teoremas provados. No cenário de inadimplência comercial, um <code>ISFP</code> anterior de <code>6,67%</code> (<code>667 bp</code>, Faixa 3) é elevado exatamente a <code>10,005%</code> (<code>2.001 meio_bp</code>, Faixa 2), dobrando <code>Q_ISFP</code> de <code>+0,50%</code> para <code>+1,00%</code> — um caso em que a divisão inteira ingênua erraria a faixa por truncar <code>0,005%</code>. No cenário de fronteira exata, <code>ISFP = 10,000%</code> permanece na Faixa 3 e <code>IASC = 70,00</code> ingressa na classe Verde com <code>S_IASC = 0,00%</code>, somando <code>+0,30%</code> de critérios acessórios para fechar <code>S = +0,30%</code> e <code>Fator X = −0,2500%</code>.</p>
+<h2>Onde a IA ajuda — e onde ela não pode substituir a prova</h2>
+<p>Modelos de linguagem aceleram a etapa braçal: ler minutas longas de Consultas Públicas, sugerir estruturas de dados e esboçar scripts de táticas até que o verificador aceite a prova em circuito fechado (<em>AI proposes, Lean verifies</em>). O ponto inegociável dessa arquitetura é a separação de papéis: o <strong>enunciado do teorema</strong> é contrato revisado por especialista humano; a <strong>demonstração</strong> pode ser auxiliada pela máquina, porque o núcleo do Lean rejeita qualquer passo logicamente inválido.</p>
+<p>Esse padrão já saiu do laboratório. Na matemática pura e na engenharia de controle, sistemas como <code>AlphaProof</code> (Hubert et al., <em>Nature</em> 651, 2026, online nov. 2025) e <code>LLM2Cert</code> (Cao et al., <code>arXiv:2610.30524</code>, 2026 — síntese por LLM de certificados de Lyapunov e barreira verificados via SMT e Lean, com <code>81/105</code> casos resolvidos no benchmark <code>DynaCertBench</code>) mostram o ganho real do circuito fechado. Em sistemas de potência, a fronteira já alcança a seletividade exaustiva de proteção em máquinas de estados temporizadas (Mansour, Grillo, Ragaini e Rossi, <em>EPSR</em> 265, 2027) e filtros de segurança com <em>Control Barrier Functions</em> e <em>Sum-of-Squares</em> para baterias e inversores formadores de rede (Schneeberger, Dörfler e Mastellone, <code>arXiv:2405.14427</code>, 2024).</p>
+<p>No domínio elétrico brasileiro, o ganho mais imediato em sessenta dias não está em reescrever simuladores contínuos de fluxo de potência dentro do Lean, mas em um <strong>motor regulatório verificado e detector de contradições em Consultas Públicas</strong>, ancorado em módulos de cálculo exato como o Fator X — e, numa segunda onda, na verificação formal de lógicas discretas de proteção e de estágios do Esquema Regional de Alívio de Carga (<code>ERAC</code>, subfrequência) e de Geração (<code>ERAG</code>, sobrefrequência).</p>
+<h2>O limite real: a lacuna de isomorfismo</h2>
+<p>Nenhuma prova formal blinda um sistema contra uma tradução errada da norma. A literatura chama esse risco de <em>isomorphism gap</em>: provar com rigor absoluto propriedades de um modelo que difere em uma vírgula da resolução vigente. Tampouco se formalizam diretamente conceitos jurídicos indeterminados, como &ldquo;razoabilidade&rdquo; ou &ldquo;melhor técnica disponível&rdquo;.</p>
+<p>Na prática, o valor de traduzir normas para Lean 4 está justamente em <strong>expor ambiguidades antes que virem litígio ou perda silenciosa</strong>. Ao tentar provar que uma minuta de Consulta Pública é completa (nenhum caso cai no limbo) e não contraditória (dois incisos não produzem decisões opostas), toda omissão redacional vira um contraexemplo concreto que o próprio compilador exibe. Para a engenharia regulatória, transformar incerteza implícita em erro de tipo explícito já paga o investimento.</p>
+  <section class="fontes">
+  <h2>Fontes</h2>
+  <ul>
+    <li>REN ANEEL nº 1.148, de 27 de janeiro de 2026 (D.O. de 20/02/2026, seção 1, p. 84, vigência em 01/01/2027)</li>
+    <li>PRORET Submódulo 2.5 v5.0 (Anexo I da REN ANEEL nº 1.148/2026 e Anexo XVII da REN ANEEL nº 1.003/2022, SHA-256 c56c92030a911a13d76086cd8e6e3b7e3d7d76403de48733b1ecbb1265b72e5a)</li>
+    <li>PRORET Submódulo 2.5 v4.1 (REN ANEEL nº 1.091/2024, vigente até 31/12/2026)</li>
+    <li>REN ANEEL nº 1.000, de 7 de dezembro de 2021 (arts. 599, 602, 615, 616 e 617)</li>
+    <li>MERIGOUX, Denis</li>
+    <li>CHATAING, Nicolas</li>
+    <li>PROTZENKO, Jonathan, Catala: A Programming Language for the Law, ICFP 2021 (arXiv:2103.03198, DOI: 10.1145/3473582)</li>
+    <li>de MOURA, Leonardo</li>
+    <li>ULLRICH, Sebastian, The Lean 4 Theorem Prover and Programming Language, CADE-28, 2021 (DOI: 10.1007/978-3-030-79876-5_37)</li>
+    <li>LAWSKY, Sarah B., A Logic for Statutes, Florida Tax Review, 2017 (DOI: 10.5744/ftr.2017.0002)</li>
+    <li>BENCH-CAPON, Trevor J. M.</li>
+    <li>COENEN, Frans, Isomorphism and Legal Knowledge Based Systems, Artificial Intelligence and Law, 1992 (DOI: 10.1007/BF00118479)</li>
+    <li>NECULA, George C., Proof-Carrying Code, POPL 1997 (DOI: 10.1145/263699.263712)</li>
+    <li>HUBERT et al., AlphaProof, Nature 651, 607–613, 2026 (online nov. 2025, DOI: 10.1038/s41586-025-09833-y)</li>
+    <li>CAO et al., LLM2Cert, 2026 (arXiv:2610.30524)</li>
+    <li>MANSOUR, GRILLO, RAGAINI &amp; ROSSI, Electric Power Systems Research 265, 114469, 2027 (DOI: 10.1016/j.epsr.2026.114469)</li>
+    <li>SCHNEEBERGER, DÖRFLER &amp; MASTELLONE, 2024 (arXiv:2405.14427)</li>
+  </ul>
+</section>
+  <p class="etiquetas"><a class="etiqueta" href="/t/regulacao/">regulação</a> <a class="etiqueta" href="/t/energia/">energia</a> <a class="etiqueta" href="/t/software/">software</a></p>
+  <p class="voltar-linha"><a class="voltar" href="/">← todos os textos</a></p>
+</article>
+</main>
+<footer>
+  <div class="filete" aria-hidden="true"></div>
+  <p>Dr. Luis Fellipe Reis &nbsp;·&nbsp; Advogado &nbsp;·&nbsp; OAB/MT 33.344/O &nbsp;·&nbsp; <a href="mailto:contato@luisfellipe.com">contato@luisfellipe.com</a> &nbsp;·&nbsp; Cuiabá – MT</p>
+</footer>
+<script src="/assets/tracker.js"></script>
+</body>
+</html>
