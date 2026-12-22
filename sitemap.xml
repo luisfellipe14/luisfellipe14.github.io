@@ -34,7 +34,16 @@
     <loc>https://luisfellipe.com/sobre/</loc>
   </url>
   <url>
+    <loc>https://luisfellipe.com/t/dados-abertos/</loc>
+  </url>
+  <url>
     <loc>https://luisfellipe.com/t/economia/</loc>
+  </url>
+  <url>
+    <loc>https://luisfellipe.com/t/energia/</loc>
+  </url>
+  <url>
+    <loc>https://luisfellipe.com/t/engenharia/</loc>
   </url>
   <url>
     <loc>https://luisfellipe.com/t/fe/</loc>
@@ -49,12 +58,31 @@
     <loc>https://luisfellipe.com/t/regulacao/</loc>
   </url>
   <url>
+    <loc>https://luisfellipe.com/t/tarifas/</loc>
+  </url>
+  <url>
     <loc>https://luisfellipe.com/textos/duvida-nao-era-pre-requisito/</loc>
     <lastmod>2026-08-29</lastmod>
   </url>
   <url>
+    <loc>https://luisfellipe.com/textos/fator-x-2027-proret-25-v5/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://luisfellipe.com/textos/inversao-fluxo-mmgd-controle-ativo/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
     <loc>https://luisfellipe.com/textos/o-numero-que-envelheceu/</loc>
     <lastmod>2026-08-29</lastmod>
+  </url>
+  <url>
+    <loc>https://luisfellipe.com/textos/o-voto-antes-da-reuniao/</loc>
+    <lastmod>2026-09-04</lastmod>
+  </url>
+  <url>
+    <loc>https://luisfellipe.com/textos/tres-alavancas-tarifa-distribuicao-2026-2028/</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://luisfellipe.com/veiculos/</loc>

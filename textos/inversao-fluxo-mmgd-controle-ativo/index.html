@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inversão de fluxo na distribuição: onde o controle ativo vence o reforço de rede e onde ele esgota · Contraprova</title>
+<meta name="description" content="Em alimentadores de 13,8 kV com relação R/X próxima da unidade, injetar potência ativa eleva a tensão antes de esgotar a capacidade térmica. Simulações em benchmark público mostram como a curva Volt-Var evita sobretensões críticas e posterga obras rígidas, mas cobra pedágio físico em perdas Joule.">
+<link rel="canonical" href="https://luisfellipe.com/textos/inversao-fluxo-mmgd-controle-ativo/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Contraprova · Dr. Luis Fellipe Reis">
+<meta property="og:title" content="Inversão de fluxo na distribuição: onde o controle ativo vence o reforço de rede e onde ele esgota · Contraprova">
+<meta property="og:description" content="Em alimentadores de 13,8 kV com relação R/X próxima da unidade, injetar potência ativa eleva a tensão antes de esgotar a capacidade térmica. Simulações em benchmark público mostram como a curva Volt-Var evita sobretensões críticas e posterga obras rígidas, mas cobra pedágio físico em perdas Joule.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://luisfellipe.com/textos/inversao-fluxo-mmgd-controle-ativo/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Inversão de fluxo na distribuição: onde o controle ativo vence o reforço de rede e onde ele esgota", "description": "Em alimentadores de 13,8 kV com relação R/X próxima da unidade, injetar potência ativa eleva a tensão antes de esgotar a capacidade térmica. Simulações em benchmark público mostram como a curva Volt-Var evita sobretensões críticas e posterga obras rígidas, mas cobra pedágio físico em perdas Joule.", "datePublished": "2026-12-22", "inLanguage": "pt-BR", "author": {"@type": "Person", "name": "Dr. Luis Fellipe Reis", "jobTitle": "Advogado (OAB/MT 33.344/O)", "url": "https://luisfellipe.com/sobre/"}, "mainEntityOfPage": "https://luisfellipe.com/textos/inversao-fluxo-mmgd-controle-ativo/", "keywords": "engenharia, regulação, energia"}</script>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="topo">
+  <a class="topo__nome" href="/"><b>CONTRA</b><span>PROVA</span></a>
+  <nav class="topo__nav"><a href="/">textos</a> <a href="/advocacia/">advocacia</a> <a href="/ferramentas/">ferramentas</a> <a href="/sobre/">sobre</a></nav>
+</header>
+<main>
+<article class="texto" data-tipo="ensaio">
+  <p class="texto__meta"><span class="rio__tipo">ensaio</span> · <time datetime="2026-12-22">22 dez 2026</time></p>
+  <h1 class="texto__titulo">Inversão de fluxo na distribuição: onde o controle ativo vence o reforço de rede e onde ele esgota</h1>
+  <p>Durante décadas, planejar redes radiais de média tensão consistiu em dimensionar cabos e transformadores para um único instante crítico: a ponta de carga noturna. A expansão da micro e minigeração distribuída (<code>MMGD</code>) sob a Lei nº 14.300/2022 quebrou essa simetria. Segundo o Relatório de AIR nº 8/2026-STD/ANEEL (§ 7, p. 5), na Consulta Pública ANEEL nº 51/2026, o parque brasileiro alcançou <strong>54,27 GW</strong> instalados em <strong>4,68 milhões</strong> de unidades em outubro de 2026. Na Câmara de Comercialização de Energia Elétrica, o Relatório de AIR Conjunto nº 7/2026-ANEEL (§ 16, p. 8, Consulta Pública ANEEL nº 42/2026) apurou excedente horário médio de <strong>140 MW médios</strong> no primeiro semestre de 2026.</p>
+<p>Quando essa injeção solar se concentra no meio do dia, o gargalo físico raramente começa pelo limite térmico do transformador da subestação. Ele começa pela <strong>elevação de tensão na metade final dos alimentadores</strong> e pelo conflito entre inversores eletrônicos e reguladores eletromecânicos projetados para fluxo unidirecional.</p>
+<h2>Por que a física de 13,8 kV contraria a intuição da transmissão</h2>
+<p>Em linhas de transmissão de alta e extra-alta tensão, a reatância indutiva domina a resistência ôhmica (<code>X &gt;&gt; R</code>), desacoplando potência ativa e módulo de tensão. Na distribuição primária de <code>13,8 kV</code>, ocorre o oposto: cabos convencionais apresentam relação <code>R/X</code> próxima ou superior à unidade.</p>
+<p>A aproximação linearizada do fluxo radial deriva da formulação clássica de sensibilidade tensão-potência (Kundur, <em>Power System Stability and Control</em>, 1994, cap. 14). Entre duas barras conectadas por impedância <code>R + jX</code>, sob carga líquida <code>P_líq = P_carga − P_GD</code> e <code>Q_líq = Q_carga − Q_GD</code>, a variação de tensão responde a:</p>
+<blockquote>
+<p><code>ΔV ≈ −(R · P_líq + X · Q_líq) / V</code></p>
+</blockquote>
+<p>Quando a geração fotovoltaica supera a carga local (<code>P_líq &lt; 0</code>) e os inversores operam com fator de potência unitário (<code>Q_GD = 0</code>), o termo <code>−R · P_líq</code> torna-se positivo e empurra a tensão para cima. É aqui que incide uma assimetria rigorosa do PRODIST Módulo 8 (rev. 14), Anexo 8.A, Tabela 3, aplicável a redes entre <code>2,3 kV</code> e <code>69 kV</code>:</p>
+<ul>
+<li><strong>Faixa adequada:</strong> <code>0,93 TR ≤ TL ≤ 1,05 TR</code></li>
+<li><strong>Faixa precária:</strong> <code>0,90 TR ≤ TL &lt; 0,93 TR</code> <em>(inexiste faixa precária superior)</em></li>
+<li><strong>Faixa crítica:</strong> <code>TL &lt; 0,90 TR</code> ou <strong><code>TL &gt; 1,05 TR</code></strong></li>
+</ul>
+<p>Na média tensão, não há zona de amortecimento regulatório acima de <code>1,05 pu</code>. Qualquer excursão diurna acima desse teto ingressa diretamente em <strong>tensão crítica (<code>DRC</code>)</strong>, limitada no item 28 do PRODIST Módulo 8 (rev. 14) a <strong><code>0,5%</code></strong> das <code>1.008</code> leituras válidas semanais (cinco leituras). Ultrapassado esse limiar, a Equação 6 do item 29 aplica o multiplicador <strong><code>k2 = 5</code></strong> para média tensão. Um circuito que permaneça três horas diárias acima de <code>1,05 pu</code> (<code>126</code> leituras, <code>DRC = 12,50%</code>) gera compensação automática equivalente a <strong>60,0% do encargo mensal de uso (<code>EUSD</code>)</strong> das unidades afetadas.</p>
+<h2>O benchmark <code>138 / 13,8 kV</code>: <code>Volt-Var</code> contra <code>OLTC + LDC</code></h2>
+<p>Para medir o compromisso entre tensão, desgaste mecânico e perdas, construiu-se um benchmark aberto em Python de uma subestação hipotética <code>138 / 13,8 kV</code> a <code>60 Hz</code>. A rede adota <code>S_base = 10 MVA</code>, <code>Z_base = 19,044 Ω</code>, transformador com comutador sob carga (<code>OLTC</code>, reatância de <code>0,065 pu</code>) e <code>13</code> barras radiais (<code>R = 0,0155 pu</code> e <code>X = 0,0145 pu</code> por trecho, <code>R/X = 1,069</code>). O alimentador atende carga máxima noturna de <code>6,00 MW</code> (<code>FP ≈ 0,93</code> indutivo) e recebe pico fotovoltaico de <code>150%</code> (<code>9,00 MW</code>, sendo <code>70%</code> nas barras <code>7</code> a <code>12</code>), com tap inicial em <code>1,035 pu</code>.</p>
+<p>A varredura horária de <code>24 horas</code> por método <em>Backward-Forward Sweep</em> confronta três filosofias operativas sob os requisitos da norma IEEE Std 1547-2018 (Categoria B) e das Portarias INMETRO nº 140/2022 e nº 515/2023:</p>
+<table>
+<thead>
+<tr>
+<th>Estratégia operativa no benchmark sintético (<code>24 h</code>)</th>
+<th style="text-align: right;">Faixa <code>[V_mín, V_máx]</code> (<code>pu</code>)</th>
+<th style="text-align: right;">Conformidade PRODIST Módulo 8 (rev. 14)</th>
+<th style="text-align: right;">Comutações <code>OLTC</code> por dia</th>
+<th style="text-align: right;">Perdas técnicas (<code>kWh/dia</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Inversores em <code>FP = 1</code> (tap fixo noturno)</strong></td>
+<td style="text-align: right;"><code>[0,934, 1,065]</code></td>
+<td style="text-align: right;"><strong>Violação crítica (<code>+0,015 pu</code>)</strong></td>
+<td style="text-align: right;"><code>0</code></td>
+<td style="text-align: right;"><code>3.121,9</code></td>
+</tr>
+<tr>
+<td><strong>2. <code>OLTC + LDC</code> descoordenado</strong></td>
+<td style="text-align: right;"><code>[0,950, 1,047]</code></td>
+<td style="text-align: right;"><strong>Atende (<code>0,93–1,05 pu</code>)</strong></td>
+<td style="text-align: right;"><strong><code>8</code></strong></td>
+<td style="text-align: right;"><code>3.117,4</code></td>
+</tr>
+<tr>
+<td><strong>3. Curva <code>Volt-Var Q(V)</code> coordenada</strong></td>
+<td style="text-align: right;"><strong><code>[0,934, 1,044]</code></strong></td>
+<td style="text-align: right;"><strong>Atende (<code>0,93–1,05 pu</code>)</strong></td>
+<td style="text-align: right;"><strong><code>0</code></strong></td>
+<td style="text-align: right;"><strong><code>3.326,1</code> (<code>+6,54%</code>)</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Os três resultados expõem o dilema físico real da distribuição ativa:</p>
+<ol>
+<li><strong>Sem controle de reativo (<code>FP = 1</code>):</strong> o fluxo reverso eleva o fim de linha a <code>1,065 pu</code> no pico solar, violando diretamente a faixa crítica da Tabela 3 do Anexo 8.A do PRODIST Módulo 8 (rev. 14).</li>
+<li><strong>Compensação de queda em linha (<code>OLTC + LDC</code>) sem coordenação bidirecional:</strong> diante de inversão na subestação e bordas de nuvem, o regulador automático caça o ponto de operação (<em>hunting</em>) e executa <strong><code>8</code> mudanças de tap por dia</strong> (<code>2.920</code> ao ano). Esse regime acelera a degradação da chave comutadora e expõe clientes próximos à subestação a subtensões caso o tap recue em excesso.</li>
+<li><strong>Controle autônomo <code>Volt-Var Q(V)</code> (IEEE Std 1547-2018, Categoria B):</strong> acima de <code>1,02 pu</code>, os inversores absorvem potência reativa indutiva até o limite de <code>44%</code> da potência ativa disponível em <code>1,08 pu</code>. O produto <code>X · Q_GD</code> negativo cancela localmente a subida <code>R · P_GD</code>, mantendo a tensão máxima em <strong><code>1,044 pu</code></strong> com <strong>zero manobras mecânicas de <code>OLTC</code></strong>. Em troca, a circulação dessa corrente reativa eleva as perdas Joule diárias em <strong><code>+204,2 kWh/dia</code> (<code>+6,54%</code>)</strong>, confirmando a curva em &ldquo;U&rdquo; de perdas descrita no Relatório de AIR nº 8/2026-STD/ANEEL (§ 18, p. 7).</li>
+</ol>
+<h2>Acoplamento dinâmico com a subtransmissão de <code>138 kV</code></h2>
+<p>Resolver o regime permanente de <code>13,8 kV</code> não encerra o problema. Quando a geração distribuída supera metade da carga diurna, a resposta transitória dos conversores passa a governar a segurança do <code>138 kV</code>. Essa interface é disciplinada pela Seção 3.1 do PRODIST Módulo 3 (rev. 9), atualizada pela REN ANEEL nº 1.076/2023. Dois testes dinâmicos no mesmo benchmark ilustram esse acoplamento:</p>
+<ul>
+<li><strong>Suportabilidade a afundamentos (<em>ride-through</em>, Tabela 1-C do PRODIST Módulo 3 (rev. 9)):</strong> considere uma falta remota que deprime a barra de <code>138 kV</code> a <code>0,40 pu</code> por <code>150 ms</code> em subestação com <code>40%</code> de motores de indução. Inversores legados sem suportabilidade desligam instantaneamente e impõem salto pós-falta de <strong><code>+3,17 MW</code></strong> sobre a subtransmissão, agravando a desaceleração motora (<code>8,52 MVAr</code> de pico reativo). Sob o perfil da norma IEEE Std 1547-2018 e da Tabela 1-C do PRODIST Módulo 3 (rev. 9), que exige <code>0,5 s</code> entre <code>0,20</code> e <code>0,50 pu</code>, o surto ativo cai para <strong><code>+1,88 MW</code> (<code>−40,7%</code>)</strong>.</li>
+<li><strong>Mascaramento do <code>ERAC</code> em subfrequência (Tabela 1-B e item 13-A.2 do PRODIST Módulo 3 (rev. 9)):</strong> considere uma contingência severa (<code>58,5</code> a <code>57,5 Hz</code>, déficit sistêmico sintético de <code>22%</code> e inércia <code>H = 3,0 s</code>). Desligar alimentadores que exportam geração solar ao meio-dia corta geração junto com carga, derrubando o alívio efetivo para <code>14,4%</code> e o nadir para <strong><code>55,894 Hz</code></strong>. O bloqueio direcional nos relés de subfrequência combinado a armazenamento rápido (<code>8%</code> em <code>100 ms</code>) recompõe o alívio para <code>16,0%</code> e sustenta o nadir em <strong><code>58,100 Hz</code> (<code>+2,206 Hz</code>)</strong>.</li>
+</ul>
+<h2>A fronteira técnico-econômica e a conexão flexível</h2>
+<p>A engenharia regulatória brasileira já incorporou instrumentos para traduzir essa física em seleção econômica. O <strong>art. 73, § 1º, incisos I a V, e § 2º, inciso II, da REN ANEEL nº 1.000/2021</strong> disciplina a inversão de fluxo no transformador ou alimentador. A regra decorre da REN ANEEL nº 1.059/2023 e da REN ANEEL nº 1.098/2024, ressalvadas as dispensas do art. 73-A. O dispositivo exige comparar alternativas pelo <strong>critério de mínimo custo global</strong>, incluindo reconfiguração, redução em horários pré-estabelecidos ou <strong>controle dinâmico de injeção</strong> (inciso V). Em paralelo, o § 2º do art. 9º da Lei nº 9.648/1998, introduzido pela Lei nº 15.269/2025, positivou a exigência de requisitos de controle, flexibilidade e armazenamento para acessantes.</p>
+<p>Cruza-se agora o resultado físico do benchmark com o custo regulatório de capital fixado pelo Despacho ANEEL nº 1.567/2026 (<code>WACC</code> real pré-impostos de <strong><code>12,3000%</code> ao ano</strong>, alíquota de <code>34%</code>, conforme PRORET Submódulo 2.4 v4.1C e Submódulo 2.3 v2.0C). A comparação abaixo avalia uma subestação sintética <code>138/13,8 kV</code> com quatro alimentadores submetidos a <code>260</code> dias equivalentes anuais de forte inversão solar:</p>
+<table>
+<thead>
+<tr>
+<th>Componente econômico (horizonte sintético de 3 anos)</th>
+<th style="text-align: right;">Alternativa A: Reforço rígido imediato (<code>25 MVA</code> + recondutoramento)</th>
+<th style="text-align: right;">Alternativa B: Controle ativo (<code>Volt-Var</code> + bloqueio <code>OLTC</code> + medição 4Q + envelope dinâmico)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Investimento inicial (<code>CAPEX</code>)</td>
+<td style="text-align: right;"><code>R$ 30,00 milhões</code></td>
+<td style="text-align: right;"><code>R$ 1,80 milhão</code></td>
+</tr>
+<tr>
+<td>Encargo tarifário anual de capital e depreciação (<code>12,30% + 3,85% = 16,15% a.a.</code>)</td>
+<td style="text-align: right;"><code>R$ 4,845 milhões/ano</code></td>
+<td style="text-align: right;"><em>(incorporado no fluxo direto abaixo)</em></td>
+</tr>
+<tr>
+<td>Custo operacional incremental de telecontrole e supervisão (<code>OPEX</code>)</td>
+<td style="text-align: right;"><code>R$ 0,00</code></td>
+<td style="text-align: right;"><code>R$ 0,120 milhão/ano</code></td>
+</tr>
+<tr>
+<td>Perda Joule incremental do <code>Volt-Var</code> (<code>212,37 MWh/ano</code> a <code>R$ 250,00/MWh</code>)</td>
+<td style="text-align: right;"><code>R$ 0,00</code></td>
+<td style="text-align: right;"><strong><code>R$ 0,053 milhão/ano</code> (<code>R$ 53,09 mil/ano</code>)</strong></td>
+</tr>
+<tr>
+<td><strong>Desembolso / encargo acumulado nominal em 3 anos</strong></td>
+<td style="text-align: right;"><strong><code>R$ 14,535 milhões</code></strong></td>
+<td style="text-align: right;"><strong><code>R$ 2,319 milhões</code></strong></td>
+</tr>
+<tr>
+<td><strong>Valor Presente em 3 anos (descontado a <code>12,3000% a.a.</code>)</strong></td>
+<td style="text-align: right;"><strong><code>R$ 11,58 milhões</code></strong></td>
+<td style="text-align: right;"><strong><code>R$ 2,21 milhões</code> (economia líquida de <code>R$ 9,36 milhões</code>)</strong></td>
+</tr>
+</tbody>
+</table>
+<p>A proporção numérica desmonta dois extremos comuns no debate setorial. De um lado, a perda Joule adicional do <code>Volt-Var</code> soma apenas <strong>R$ 53,09 mil por ano</strong> nos quatro alimentadores. Esse valor é quase duas ordens de grandeza menor (<code>~91×</code>) que o encargo anualizado de <strong>R$ 4,845 milhões por ano</strong> sobre o investimento de <strong>R$ 30,00 milhões</strong> em obras rígidas (sendo R$ 3,690 milhões de capital). Enquanto o gargalo for tensão permanente (<code>1,05 pu</code>), o controle ativo com conexão flexível (art. 73, § 1º, V, da REN ANEEL nº 1.000/2021) economiza <strong>R$ 9,36 milhões em valor presente no triênio</strong>.</p>
+<p>De outro lado, delimita exatamente onde o controle não convencional esgota sua capacidade:</p>
+<ol>
+<li><strong>Saturação térmica e de reativo:</strong> quando a corrente reversa atinge a ampacidade térmica dos cabos tronco ou <code>Q_máx = 0,44 · P_nom</code> em alimentadores rurais longos (<code>R/X &gt; 1,5</code>), o <code>Volt-Var</code> esgota-se sem corte ativo dinâmico ou armazenamento local.</li>
+<li><strong>Crescimento real da ponta noturna:</strong> se a demanda de consumo às <code>19h–21h</code> ultrapassa a capacidade firme N-1 da transformação <code>138/13,8 kV</code>, a obra estrutural deixa de ser antecipação ociosa solar e torna-se investimento prudente indispensável.</li>
+</ol>
+<p>Tratar inversão de fluxo com rigor técnico-econômico exige separar esses dois regimes antes de alocar capital. Usa-se inteligência de conversores, medição em quatro quadrantes e conexão flexível para dominar sobretensões diurnas baratas de corrigir, reservando concreto e cobre para onde a física térmica realmente exige.</p>
+<hr />
+<p><em>Nota de método: benchmark aberto baseado em literatura técnica (Kundur, 1994; IEEE Std 1547-2018), atos normativos públicos (ANEEL e INMETRO) e simulação numérica em rede hipotética de 13 barras. Na comparação econômica trienal (taxa regulatória pré-impostos de 12,3000% a.a., Despacho ANEEL nº 1.567/2026, e depreciação ilustrativa de 3,85% a.a.), a Alternativa A avalia o encargo regulatório anualizado de capital e depreciação, enquanto a Alternativa B soma o CAPEX inicial e os fluxos anuais de OPEX e perdas Joule incrementais descontados à mesma taxa (PRORET Submódulo 2.3, itens 3 e 4).</em></p>
+  <section class="fontes">
+  <h2>Fontes</h2>
+  <ul>
+    <li>REN ANEEL nº 1.000, de 7 de dezembro de 2021 (arts. 73 e 73-A, na redação da REN ANEEL nº 1.059/2023 e da REN ANEEL nº 1.098/2024)</li>
+    <li>Lei nº 14.300, de 6 de janeiro de 2022</li>
+    <li>Lei nº 9.648, de 27 de maio de 1998 (art. 9º, § 2º, incluído pela Lei nº 15.269, de 24 de novembro de 2025)</li>
+    <li>PRODIST Módulo 8 (rev. 14) (Anexo VIII da REN ANEEL nº 956/2021, atualizado pela REN ANEEL nº 1.137/2025, Anexo 8.A, Tabela 3, e itens 28 e 29)</li>
+    <li>PRODIST Módulo 3 (rev. 9) (Anexo III da REN ANEEL nº 956/2021, Seção 3.1, Tabelas 1-B e 1-C, na redação da REN ANEEL nº 1.076/2023)</li>
+    <li>IEEE Std 1547-2018 (IEEE Standard for Interconnection and Interoperability of Distributed Energy Resources with Associated Electric Power Systems Interfaces)</li>
+    <li>Portaria INMETRO nº 140, de 21 de março de 2022</li>
+    <li>Portaria INMETRO nº 515, de 10 de novembro de 2023</li>
+    <li>KUNDUR, Prabha, Power System Stability and Control, McGraw-Hill, 1994, cap. 14</li>
+    <li>Despacho ANEEL nº 1.567, de 5 de maio de 2026</li>
+    <li>PRORET Submódulo 2.3 v2.0C e Submódulo 2.4 v4.1C (REN ANEEL nº 1.003/2022)</li>
+    <li>Relatório de AIR Conjunto nº 7/2026-ANEEL (Consulta Pública ANEEL nº 42/2026, processo 48500.010967/2026-32)</li>
+    <li>Relatório de AIR nº 8/2026-STD/ANEEL (Consulta Pública ANEEL nº 51/2026, processo 48500.906028/2021-89)</li>
+  </ul>
+</section>
+  <p class="etiquetas"><a class="etiqueta" href="/t/engenharia/">engenharia</a> <a class="etiqueta" href="/t/regulacao/">regulação</a> <a class="etiqueta" href="/t/energia/">energia</a></p>
+  <p class="voltar-linha"><a class="voltar" href="/">← todos os textos</a></p>
+</article>
+</main>
+<footer>
+  <div class="filete" aria-hidden="true"></div>
+  <p>Dr. Luis Fellipe Reis &nbsp;·&nbsp; Advogado &nbsp;·&nbsp; OAB/MT 33.344/O &nbsp;·&nbsp; <a href="mailto:contato@luisfellipe.com">contato@luisfellipe.com</a> &nbsp;·&nbsp; Cuiabá – MT</p>
+</footer>
+<script src="/assets/tracker.js"></script>
+</body>
+</html>

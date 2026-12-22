@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O voto já está publicado antes da reunião · Contraprova</title>
+<meta name="description" content="A minuta do voto do relator aparece no dado aberto da agência antes de a diretoria deliberar. Não é vazamento: é publicação. O que quase não circula é a informação, e o motivo está no desenho das duas portas de acesso.">
+<link rel="canonical" href="https://luisfellipe.com/textos/o-voto-antes-da-reuniao/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Contraprova · Dr. Luis Fellipe Reis">
+<meta property="og:title" content="O voto já está publicado antes da reunião · Contraprova">
+<meta property="og:description" content="A minuta do voto do relator aparece no dado aberto da agência antes de a diretoria deliberar. Não é vazamento: é publicação. O que quase não circula é a informação, e o motivo está no desenho das duas portas de acesso.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://luisfellipe.com/textos/o-voto-antes-da-reuniao/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "O voto já está publicado antes da reunião", "description": "A minuta do voto do relator aparece no dado aberto da agência antes de a diretoria deliberar. Não é vazamento: é publicação. O que quase não circula é a informação, e o motivo está no desenho das duas portas de acesso.", "datePublished": "2026-09-04", "inLanguage": "pt-BR", "author": {"@type": "Person", "name": "Dr. Luis Fellipe Reis", "jobTitle": "Advogado (OAB/MT 33.344/O)", "url": "https://luisfellipe.com/sobre/"}, "mainEntityOfPage": "https://luisfellipe.com/textos/o-voto-antes-da-reuniao/", "keywords": "regulação, dados abertos, método"}</script>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="topo">
+  <a class="topo__nome" href="/"><b>CONTRA</b><span>PROVA</span></a>
+  <nav class="topo__nav"><a href="/">textos</a> <a href="/advocacia/">advocacia</a> <a href="/ferramentas/">ferramentas</a> <a href="/sobre/">sobre</a></nav>
+</header>
+<main>
+<article class="texto" data-tipo="ensaio">
+  <p class="texto__meta"><span class="rio__tipo">ensaio</span> · <time datetime="2026-09-04">4 set 2026</time></p>
+  <h1 class="texto__titulo">O voto já está publicado antes da reunião</h1>
+  <p>Quem acompanha regulação de energia conhece a rotina: a diretoria da agência se
+reúne, decide, e depois sai a notícia. A notícia é o que a maioria lê. Ela chega
+depois do fato e resume parte dele.</p>
+<p>Existe um caminho anterior, e ele é público.</p>
+<h2>O que a base traz</h2>
+<p>A agência mantém, no seu portal de dados abertos, um conjunto chamado &ldquo;Pautas e
+Atas das Reuniões Públicas da Diretoria&rdquo;. Na consulta de 4 de setembro de 2026 ele
+tinha 16.092 registros, com o mais antigo em 5 de setembro de 2017. Cada linha é um
+item de pauta: número do processo, assunto, relator, classificação, resultado do
+julgamento e o número do ato administrativo que dele saiu.</p>
+<p>E um campo a mais, que muda a natureza da coisa.</p>
+<p>Consultei a base em 4 de setembro de 2026 procurando a pauta da reunião ordinária
+seguinte, marcada para o dia 8. Os 32 itens estavam lá. O que não era esperado: o
+campo de decisão vinha preenchido, com texto redigido na forma acabada de
+deliberação, <strong>quatro dias antes</strong> de a reunião acontecer. Verifiquei item a item
+apenas os que inspecionei individualmente; a face pública da pauta, no portal
+antigo, publica em muitos deles um link chamado &ldquo;Minutas de voto e ato&rdquo;, o que
+indica do que se trata: a proposta do relator.</p>
+<p>Não é vazamento nem falha. A agência publica, e nomeia o que publica.</p>
+<h2>A minuta não é a decisão</h2>
+<p>É onde se erra.</p>
+<p>A minuta é a proposta que o relator leva à mesa. Pode ser acompanhada, pode ser
+modificada, e pode não ser votada naquela sessão: entre os resultados que o próprio
+dataset registra está o <strong>pedido de vista</strong>, pelo qual um diretor suspende a
+deliberação para examinar a matéria, que volta à pauta depois. Tratar minuta como
+resultado é o tipo de erro que só aparece quando já saiu no relatório de alguém.</p>
+<p>O que separa uma linha de pauta de uma linha de ata é legível no próprio dado, por
+dois campos. Enquanto o item não foi deliberado, <code>DscResultadoJulgamento</code> vem vazio
+e <code>NumOrdem</code> vem zerado. Depois da reunião, o resultado assume um valor, entre
+&ldquo;Deliberado&rdquo;, &ldquo;Pedido de Vista&rdquo;, &ldquo;Retirado da Pauta&rdquo; e &ldquo;Parcialmente Deliberado&rdquo;; a
+ordem vira real; e o número do ato aparece.</p>
+<p>Com essa regra em mãos, a leitura correta é uma frase: <em>o relator propôs isto, e a
+diretoria delibera na data da reunião</em>. É menos do que uma decisão, e é muito mais
+do que nada.</p>
+<h2>Por que quase não circula</h2>
+<p>Porque as duas portas estão trocadas.</p>
+<p>A página oficial de pautas e atas, no portal novo do governo, é uma casca de uma
+linha: aponta para um endereço do portal antigo. Esse endereço abre normalmente em
+navegador. À requisição automatizada que fiz em 4 de setembro de 2026 ele devolveu
+<strong>403</strong>. Não apurei a causa do bloqueio, e ela pode ser de várias naturezas; o efeito
+prático é que, para rotina agendada, aquele endereço não serve.</p>
+<p>A base de dados abertos é a porta oficial para máquina, e responde sem
+autenticação. Um detalhe atrapalha quem chega por ela: o endpoint
+<code>datastore_search_sql</code> devolveu <strong>HTTP 400</strong> nesta consulta, enquanto o
+<code>datastore_search</code> respondeu 200. Tentei primeiro pelo caminho mais sofisticado, que
+falhou, antes de tentar o mais simples, que funcionou.</p>
+<p>O resultado é que a informação está publicada, em formato estruturado, de graça, e
+circula pouco. A hipótese mais econômica é que o desenho das duas interfaces
+explique a maior parte disso: quem lê é gente, e a porta para gente não serve a
+acompanhamento sistemático; a porta que serve não é onde se procura. Não medi
+acesso nem tráfego, e a agência não publica esse número.</p>
+<h2>Um segundo achado, mais banal</h2>
+<p>Ao ordenar por data as reuniões mais recentes apareceu outra coisa. A diretoria
+delibera em <strong>dois instrumentos</strong>: a reunião pública ordinária, que é a que vira
+notícia, e a reunião pública por circuito deliberativo. Nas quatro reuniões
+consecutivas de 18 de agosto a 8 de setembro de 2026 os dois se alternaram, com
+intervalos de seis, oito e sete dias. A numeração própria de cada um mostra que não
+é um instrumento marginal: até a reunião de 8 de setembro, a série do ano ia na 18ª
+ordinária e na 15ª por circuito deliberativo.</p>
+<p>Quem acompanha apenas a reunião ordinária não vê o segundo instrumento. Não apurei
+quantos itens cada um delibera; para isso é preciso contar item por instrumento, e
+a base permite.</p>
+<p>Este achado não exigiu técnica alguma. Exigiu ordenar as reuniões por data e olhar
+para a coluna do tipo, coisa que a notícia não faz porque cobre um evento por vez.</p>
+<h2>O que isto vale</h2>
+<p>Vale um método, e o método é mais geral que o caso. Órgão público publica em dois
+lugares: um feito para pessoas, com estética e com defesa contra robô, e outro feito
+para máquina, sem estética e sem defesa. Quando só o primeiro é olhado, a informação
+do segundo fica parada. Diante de qualquer fonte oficial que pareça lenta, a
+pergunta é: <strong>existe a mesma coisa em dado aberto?</strong></p>
+<p>E vale uma disciplina, sem a qual o resto vira armadilha: <strong>minuta é minuta</strong>. O
+mesmo dado que publica a proposta permite conferir, depois da reunião, se ela foi
+acompanhada. Quem publicar a proposta como se fosse resultado acerta algumas vezes
+e perde a credibilidade de forma permanente.</p>
+<h2>Nota de método</h2>
+<p>Fonte: portal de dados abertos da ANEEL, conjunto &ldquo;Pautas e Atas das Reuniões
+Públicas da Diretoria&rdquo;, recurso <code>43386a8b-4781-44ec-a082-fa7fdfe33186</code>. Consulta
+pelo endpoint CKAN <code>datastore_search</code>, sem autenticação, em 4 de setembro de 2026.
+Campos usados: <code>DatReuniao</code>, <code>IdeReuniao</code>, <code>NumProcesso</code>, <code>TxtAssunto</code>,
+<code>NomDiretorRelator</code>, <code>NomClassificacaoAssunto</code>, <code>TxtDecisaoJulgamento</code>, <code>NumOrdem</code>,
+<code>DscResultadoJulgamento</code>, <code>NumAtoAdministrativo</code>. A distinção entre pauta e ata usa
+o par <code>DscResultadoJulgamento</code> vazio e <code>NumOrdem</code> igual a zero. A leitura cobriu as
+reuniões mais recentes da série, não o conjunto inteiro. A área técnica responsável
+por cada item não está neste conjunto: ela aparece na página da pauta, no portal
+antigo.</p>
+  <section class="fontes">
+  <h2>Fontes</h2>
+  <ul>
+    <li>ANEEL, Portal de Dados Abertos (dadosabertos.aneel.gov.br), conjunto &quot;Pautas e Atas das Reuniões Públicas da Diretoria&quot;, recurso 43386a8b-4781-44ec-a082-fa7fdfe33186, consultado em 04/09/2026 pelo endpoint CKAN datastore_search</li>
+    <li>ANEEL, pauta da 18ª Reunião Pública Ordinária da Diretoria de 08/09/2026, em www2.aneel.gov.br/aplicacoes_liferay/noticias_area/dsp_detalheNoticia.cfm?idNoticia=14804&amp;idAreaNoticia=425, lida em navegador em 04/09/2026</li>
+    <li>ANEEL, página &quot;Pautas e Atas&quot; em gov.br/aneel/pt-br/reunioes-publicas/pautas-e-atas, acessada em 04/09/2026</li>
+  </ul>
+</section>
+  <p class="etiquetas"><a class="etiqueta" href="/t/regulacao/">regulação</a> <a class="etiqueta" href="/t/dados-abertos/">dados abertos</a> <a class="etiqueta" href="/t/metodo/">método</a></p>
+  <p class="voltar-linha"><a class="voltar" href="/">← todos os textos</a></p>
+</article>
+</main>
+<footer>
+  <div class="filete" aria-hidden="true"></div>
+  <p>Dr. Luis Fellipe Reis &nbsp;·&nbsp; Advogado &nbsp;·&nbsp; OAB/MT 33.344/O &nbsp;·&nbsp; <a href="mailto:contato@luisfellipe.com">contato@luisfellipe.com</a> &nbsp;·&nbsp; Cuiabá – MT</p>
+</footer>
+<script src="/assets/tracker.js"></script>
+</body>
+</html>
